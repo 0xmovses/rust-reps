@@ -10,10 +10,16 @@
 use std::collections::HashMap;
 
 pub fn group_anagrams(strs: Vec<String>) -> Vec<Vec<String>> {
-    // TODO: for each string, build a canonical key (e.g. sorted chars),
-    // group by that key in a HashMap<String, Vec<String>>, then collect
-    // the values.
-    todo!()
+    let mut groups: HashMap<String, Vec<String>> = HashMap::new();
+
+    for s in strs {
+        let mut chars: Vec<char> = s.chars().collect();
+        chars.sort_unstable();
+        let key: String = chars.into_iter().collect();
+        groups.entry(key).or_insert_with(Vec::new).push(s);
+    }
+
+    groups.into_values().collect()
 }
 
 // --- Variation ---------------------------------------------------------
@@ -22,7 +28,16 @@ pub fn group_anagrams(strs: Vec<String>) -> Vec<Vec<String>> {
 // full grouped output.
 
 pub fn largest_anagram_group_size(strs: Vec<String>) -> usize {
-    todo!()
+    let mut groups: HashMap<String, Vec<String>> = HashMap::new();
+
+    for s in strs {
+        let mut chars: Vec<char> = s.chars().collect();
+        chars.sort_unstable();
+        let key: String = chars.into_iter().collect();
+        groups.entry(key).or_insert_with(Vec::new).push(s);
+    }
+
+    groups.values().map(|v| v.len()).max().unwrap_or(0)
 }
 
 #[cfg(test)]
